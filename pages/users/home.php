@@ -15,6 +15,7 @@ $recommended = getFeaturedDestinations('is_rekomendasi', 3, $shownIds);
 <html lang="id">
 
 <head>
+    <link rel="stylesheet" href="../../styles/typography.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NusaJelajah - Home</title>

@@ -9,6 +9,7 @@ $mapQuery = html_entity_decode($destination['nama_destinasi'] . ', ' . $destinat
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <link rel="stylesheet" href="../../styles/typography.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($destination['nama_destinasi']) ?> - Lokasi</title>

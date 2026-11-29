@@ -5,7 +5,6 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
     background-color: white;
 
     height: 100vh;
@@ -39,7 +38,6 @@ body {
     border: none;
     border-radius: 11px;
 
-    font-family: 'Inter', sans-serif;
     font-size: 16px;
     font-weight: 600;
 
@@ -57,7 +55,6 @@ body {
     text-decoration: none;
     color: #173c30;
 
-    font-family: 'Inter', sans-serif;
     font-size: 20px;
     font-weight: 500;
 
@@ -135,7 +132,6 @@ body {
 
     padding: 12px 15px;
 
-    font-family: 'Poppins', sans-serif;
     font-size: 13px;
     font-weight: 500;
 

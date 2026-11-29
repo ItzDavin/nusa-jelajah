@@ -71,8 +71,7 @@ body {
 }
 
 .banner h2 {
-    font-size: 28px;
-    font-weight: 800;
+    font-size: var(--fs-h2);
     margin: 0 0 10px;
 }
 
@@ -146,8 +145,7 @@ body {
 }
 
 .title h3 {
-    font-size: 18px;
-    font-weight: 800;
+    font-size: var(--fs-subtitle);
     color: #252d3d;
     margin: 0;
 }

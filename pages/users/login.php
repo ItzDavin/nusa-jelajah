@@ -10,6 +10,7 @@ unset($_SESSION['errors'], $_SESSION['old'], $_SESSION['success']);
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="../../styles/typography.css">
     <title>Login Page</title>
     <link rel="stylesheet" href="../../styles/users/login.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">

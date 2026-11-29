@@ -6,7 +6,6 @@ body {
     margin: 0;
     background-color: #fafbfd;
     color: #252d3d;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 .header {
@@ -62,8 +61,7 @@ body {
 }
 
 .title h3 {
-    font-size: 18px;
-    font-weight: 800;
+    font-size: var(--fs-subtitle);
     color: #252d3d;
     margin: 0;
 }

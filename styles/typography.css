@@ -1,0 +1,89 @@
+/* =========================================================
+   TYPOGRAPHY (Type Scale)
+   Heading : Poppins Bold   |   Body : Inter Medium
+   Dipasang paling awal di <head> semua halaman.
+   Ubah ukuran / font cukup di blok :root di bawah.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Family */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Size */
+  --fs-h1: 48px;        /* Title / Header 1 */
+  --fs-h2: 32px;        /* Header 2 */
+  --fs-h3: 24px;        /* Header 3 */
+  --fs-subtitle: 20px;  /* Subtitle / Body Large */
+  --fs-body: 16px;      /* Body */
+  --fs-small: 14px;     /* Small */
+  --fs-pretitle: 10px;  /* Pre Title */
+  --fs-button: 10px;    /* Button Text */
+
+  /* Letter spacing (-2% dan 3%) */
+  --ls-heading: -0.02em;
+  --ls-label: 0.03em;
+
+  /* Line height */
+  --lh-body: 1.4;       /* 140% */
+}
+
+/* ---------- Dasar ---------- */
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: var(--lh-body);
+}
+
+/* Header 1 - 3 */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: var(--ls-heading);
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+/* Bold */
+strong, b { font-weight: 700; }
+
+/* Small */
+small { font-size: var(--fs-small); font-weight: 500; }
+
+/* Form dan tombol ikut font body (bawaan browser tidak) */
+input, select, textarea { font-family: inherit; }
+
+/* Button Text */
+button, .btn {
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+/* ---------- Kelas siap pakai (untuk teks yang bukan tag h1-h3) ---------- */
+.text-h1 { font-family: var(--font-heading); font-size: var(--fs-h1); font-weight: 700; letter-spacing: var(--ls-heading); }
+.text-h2 { font-family: var(--font-heading); font-size: var(--fs-h2); font-weight: 700; letter-spacing: var(--ls-heading); }
+.text-h3 { font-family: var(--font-heading); font-size: var(--fs-h3); font-weight: 700; letter-spacing: var(--ls-heading); }
+.text-subtitle { font-family: var(--font-body); font-size: var(--fs-subtitle); font-weight: 500; }
+.text-body { font-family: var(--font-body); font-size: var(--fs-body); font-weight: 500; line-height: var(--lh-body); }
+.text-bold { font-weight: 700; }
+.text-small { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 500; }
+.pre-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-pretitle);
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+.btn-text {
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}

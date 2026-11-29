@@ -20,6 +20,7 @@ unset($_SESSION['success'], $_SESSION['errors'], $_SESSION['old']);
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <link rel="stylesheet" href="../../styles/typography.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($destination['nama_destinasi']) ?> - Ulasan</title>

@@ -11,6 +11,7 @@ $photos = destinationImages($destination);
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <link rel="stylesheet" href="../../styles/typography.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($destination['nama_destinasi']) ?> - Galeri</title>

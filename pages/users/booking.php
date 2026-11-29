@@ -8,6 +8,7 @@ $destination = findDestinationOrRedirect($_GET['id'] ?? 0);
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <link rel="stylesheet" href="../../styles/typography.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Booking <?= e($destination['nama_destinasi']) ?></title>

@@ -16,6 +16,7 @@ $activePage = 'packages';
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <link rel="stylesheet" href="../../styles/typography.css">
   <meta charset="UTF-8">
   <title>Tambah Paket</title>
   <link rel="stylesheet" href="../../styles/admin/admin.css">

@@ -45,6 +45,8 @@ function getUser($id)
     exit;
   }
 
+  $user['tentang'] = '';
+
   return $user;
 }
 
@@ -59,7 +61,6 @@ function getUserByEmail($email)
   return $stmt->fetch();
 }
 
-// $ignoreId dipakai saat EDIT agar email milik user itu sendiri tidak dianggap kembar
 function isEmailTaken($email, $ignoreId = 0)
 {
   global $pdo;
@@ -74,3 +75,4 @@ function isEmailTaken($email, $ignoreId = 0)
 
   return $stmt->fetchColumn() > 0;
 }
+?>

@@ -1,12 +1,17 @@
 <?php
 require_once __DIR__ . "/../../middleware/auth.php";
+require_once __DIR__ . "/../../repositories/user-repository.php";
 requireAuth();
 $authUser = getAuthUser();
+$user = getUser($authUser['id']);
+$success = $_SESSION['success'] ?? null;
+unset($_SESSION['success']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
  
 <head>
+    <link rel="stylesheet" href="../../styles/typography.css">
     <meta charset="UTF-8">
     <title>NusaJelajah - Profile</title>
  
@@ -20,6 +25,9 @@ $authUser = getAuthUser();
     </div>
  
     <div class="profile-container">
+        <?php if ($success): ?>
+            <div class="alert-success"><?= $success ?></div>
+        <?php endif ?>
         <div class="profile-header">
             <div class="profile-left">
                 <div class="avatar">
@@ -44,7 +52,7 @@ $authUser = getAuthUser();
                         </span>
                     </div>
  
-                    <p class="bio">A little bit about you</p>
+                    <p class="bio"><?= !empty($user['tentang']) ? $user['tentang'] : 'A little bit about you' ?></p>
                 </div>
             </div>
  

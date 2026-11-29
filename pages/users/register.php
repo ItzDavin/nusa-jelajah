@@ -9,6 +9,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="../../styles/typography.css">
     <title>Register Page</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

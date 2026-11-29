@@ -4,9 +4,6 @@
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-}
 
 /* ===== HEADER ===== */
 .header {
@@ -65,7 +62,7 @@ body {
 }
 
 .main h1 {
-    font-size: 50px;
+    font-size: var(--fs-h1);
     margin-bottom: 20px;
     line-height: 1.2;
 }

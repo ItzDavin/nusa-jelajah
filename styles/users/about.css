@@ -6,7 +6,6 @@
 
 body {
     background-color: #3b5e53;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     min-height: 100vh;
 }
 
@@ -36,7 +35,6 @@ body {
     text-decoration: none;
     color: #1F2937;
     font-weight: 500;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-size: 20px;
 }
 
@@ -70,9 +68,8 @@ body {
 }
 
 .content-right h1 {
-    font-size: 64px;
+    font-size: var(--fs-h1);
     color: #263847;
-    font-weight: 800;
     margin-bottom: 12px;
     line-height: 1.1;
 }
@@ -106,10 +103,9 @@ body {
 }
 
 .green-box h2 {
-    font-size: 36px;
+    font-size: var(--fs-h2);
     color: #1e293b;
     margin-bottom: 16px;
-    font-weight: 800;
 }
 
 .green-box p {
@@ -139,10 +135,9 @@ body {
 }
 
 .cards h3 {
-    font-size: 19px;
+    font-size: var(--fs-subtitle);
     color: #1e293b;
     margin-bottom: 12px;
-    font-weight: 800;
 }
 
 .cards p {

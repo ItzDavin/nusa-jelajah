@@ -19,6 +19,7 @@ $activePage = 'users';
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <link rel="stylesheet" href="../../styles/typography.css">
   <meta charset="UTF-8">
   <title>Panel Admin: Kelola User</title>
   <link rel="stylesheet" href="../../styles/admin/admin.css">
