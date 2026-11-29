@@ -102,3 +102,5 @@ KEAMANAN
 - Transaksi database (beginTransaction, commit, rollBack) pada proses simpan, ubah, dan hapus.
 - Role tidak diambil dari form, dan user hanya bisa mengubah profilnya sendiri.
 - Upload foto dibatasi tipe (JPG, PNG, WEBP) dan ukuran (maksimal 2 MB).
+
+Note: Kami Jarang menggunakan Gitclone karena menurut saya ribet dan filenya sering nabrak jadi kami sering kerjanya lewat chat teams bukti ada di folder bukti
