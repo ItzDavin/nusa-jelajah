@@ -45,7 +45,7 @@
           <img src="../img/paket-1hari.png">
           <div><b>Paket One Day Trip</b><br><small>1 Hari | Budaya | Rp 500.000</small></div>
         </div>
-        <a href="edit-package.php"><button class="btn btn-green">Edit</button></a>Hapus</button></div>
+        <div><button class="btn btn-green">Edit</button> <button class="btn btn-red">Hapus</button></div>
       </div>
 
       <div class="btn-row">

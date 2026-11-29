@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <title>Panel Admin: Kelola Destinasi</title>
-  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../../styles/admin/admin.css">
 </head>
 <body>
 
   <div class="sidebar">
     <h2>Admin</h2>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="destinations.html" class="active">Kelola Destinasi</a>
-    <a href="packages.html">Kelola Paket</a>
-    <a href="users.html">Kelola User</a>
+    <a href="dashboard.php">Dashboard</a>
+    <a href="destinations.php" class="active">Kelola Destinasi</a>
+    <a href="packages.php">Kelola Paket</a>
+    <a href="users.php">Kelola User</a>
     <a href="#">Log Out</a>
   </div>
 
