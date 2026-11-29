@@ -13,7 +13,7 @@
     <a href="destinations.php">Kelola Destinasi</a>
     <a href="packages.php">Kelola Paket</a>
     <a href="users.php" class="active">Kelola User</a>
-    <a href="../users/login.php">Log Out</a>
+    <a href="#">Log Out</a>
   </div>
 
   <div class="content">
@@ -21,40 +21,28 @@
     <div class="card-box">
       <h3>Daftar Pengguna</h3><br>
 
-      <!-- User Aktif -->
+      <!-- DATA 1 - ADMIN -->
       <div class="list-item">
-        <div class="info">
-          <div>
-            <b>Andi Pratama</b><br>
-            <small>andi@gmail.com</small><br>
-            <span class="status-active">Aktif</span>
-          </div>
-        </div>
-        <button class="btn btn-red">Ban User</button>
+        <div class="info"><div><b>Admin Nusa</b><br><small>admin@nusajelajah.id | Admin</small><br><span class="status-active">Aktif</span></div></div>
+        <div><button class="btn btn-green">Edit</button></div>
       </div>
 
-      <!-- User Sudah Di-ban -->
+      <!-- DATA 2 - USER AKTIF, BUAT TES BAN -->
       <div class="list-item">
-        <div class="info">
-          <div>
-            <b>Budi Santoso</b><br>
-            <small>budi@gmail.com</small><br>
-            <span class="status-banned">Di-ban</span>
-          </div>
-        </div>
-        <button class="btn btn-green">Unban</button>
+        <div class="info"><div><b>Andi Pratama</b><br><small>andi@gmail.com | User</small><br><span class="status-active">Aktif</span></div></div>
+        <div><button class="btn btn-green">Edit</button> <button class="btn btn-red">Ban User</button></div>
       </div>
 
-      <!-- User Aktif -->
+      <!-- DATA 3 - USER BANNED, BUAT TES UNBAN -->
       <div class="list-item">
-        <div class="info">
-          <div>
-            <b>Siti Rahma</b><br>
-            <small>siti@gmail.com</small><br>
-            <span class="status-active">Aktif</span>
-          </div>
-        </div>
-        <button class="btn btn-red">Ban User</button>
+        <div class="info"><div><b>Budi Santoso</b><br><small>budi@gmail.com | User</small><br><span class="status-banned">Di-ban</span></div></div>
+        <div><button class="btn btn-green">Edit</button> <button class="btn btn-green">Unban</button></div>
+      </div>
+
+      <!-- DATA 4 - USER AKTIF -->
+      <div class="list-item">
+        <div class="info"><div><b>Siti Rahma</b><br><small>siti@gmail.com | User</small><br><span class="status-active">Aktif</span></div></div>
+        <div><a href="edit-user.php"><button class="btn btn-green">Edit</button></a> <button class="btn btn-red">Ban User</button></div>
       </div>
 
       <div class="btn-row">
