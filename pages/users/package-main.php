@@ -5,7 +5,7 @@ require_once __DIR__ . "/../../repositories/package-repository.php";
 require_once __DIR__ . "/../../config/view.php";
 $packages = getPackageList();
 $userName = 'User';
-$activePage = 'home';
+$activePage = 'paket';
 ?>
 <!DOCTYPE html>
 <html lang="id">
