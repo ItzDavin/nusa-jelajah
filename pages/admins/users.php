@@ -1,3 +1,21 @@
+<?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireRole(['admin']);
+
+require_once __DIR__ . "/../../repositories/user-repository.php";
+
+$perPage = 5;
+$totalPages = max(1, (int) ceil(countUsers() / $perPage));
+$page = min(max(1, (int) ($_GET['page'] ?? 1)), $totalPages);
+
+$users = getUsers($page, $perPage);
+
+$success = $_SESSION['success'] ?? null;
+$errors = $_SESSION['errors'] ?? [];
+unset($_SESSION['success'], $_SESSION['errors']);
+
+$activePage = 'users';
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,48 +25,47 @@
 </head>
 <body>
 
-  <div class="sidebar">
-    <h2>Admin</h2>
-    <a href="dashboard.php">Dashboard</a>
-    <a href="destinations.php">Kelola Destinasi</a>
-    <a href="packages.php">Kelola Paket</a>
-    <a href="users.php" class="active">Kelola User</a>
-    <a href="#">Log Out</a>
-  </div>
+  <?php include __DIR__ . "/../../components/admin/sidebar.php"; ?>
 
   <div class="content">
     <h2 style="color:white; margin-bottom:15px;">Panel Admin: Kelola User</h2>
     <div class="card-box">
       <h3>Daftar Pengguna</h3><br>
 
-      <!-- DATA 1 - ADMIN -->
-      <div class="list-item">
-        <div class="info"><div><b>Admin Nusa</b><br><small>admin@nusajelajah.id | Admin</small><br><span class="status-active">Aktif</span></div></div>
-        <div><button class="btn btn-green">Edit</button></div>
-      </div>
+      <?php include __DIR__ . "/../../components/admin/flash.php"; ?>
 
-      <!-- DATA 2 - USER AKTIF, BUAT TES BAN -->
-      <div class="list-item">
-        <div class="info"><div><b>Andi Pratama</b><br><small>andi@gmail.com | User</small><br><span class="status-active">Aktif</span></div></div>
-        <div><button class="btn btn-green">Edit</button> <button class="btn btn-red">Ban User</button></div>
-      </div>
+      <?php foreach ($users as $user): ?>
+        <?php $isBanned = $user['status'] === 'banned'; ?>
+        <div class="list-item">
+          <div class="info">
+            <div>
+              <b><?= $user['nama_user'] ?></b><br>
+              <small><?= $user['email'] ?> | <?= $user['role'] === 'admin' ? 'Admin' : 'User' ?></small><br>
+              <span class="<?= $isBanned ? 'status-banned' : 'status-active' ?>"><?= $isBanned ? 'Di-ban' : 'Aktif' ?></span>
+            </div>
+          </div>
+          <div class="actions">
+            <a href="edit-user.php?id=<?= $user['id_user'] ?>" class="btn btn-green">Edit</a>
+            <?php if ($user['role'] !== 'admin'): ?>
+              <?php if ($isBanned): ?>
+                <a href="../../actions/admin/users/toggle-status.php?id=<?= $user['id_user'] ?>"
+                  class="btn btn-green"
+                  onclick="return confirm('Yakin ingin meng-unban user ini?')">Unban</a>
+              <?php else: ?>
+                <a href="../../actions/admin/users/toggle-status.php?id=<?= $user['id_user'] ?>"
+                  class="btn btn-red"
+                  onclick="return confirm('Yakin ingin mem-ban user ini?')">Ban User</a>
+              <?php endif ?>
+            <?php endif ?>
+          </div>
+        </div>
+      <?php endforeach ?>
 
-      <!-- DATA 3 - USER BANNED, BUAT TES UNBAN -->
-      <div class="list-item">
-        <div class="info"><div><b>Budi Santoso</b><br><small>budi@gmail.com | User</small><br><span class="status-banned">Di-ban</span></div></div>
-        <div><button class="btn btn-green">Edit</button> <button class="btn btn-green">Unban</button></div>
-      </div>
+      <?php if (count($users) === 0): ?>
+        <p class="empty-text">Belum ada user.</p>
+      <?php endif ?>
 
-      <!-- DATA 4 - USER AKTIF -->
-      <div class="list-item">
-        <div class="info"><div><b>Siti Rahma</b><br><small>siti@gmail.com | User</small><br><span class="status-active">Aktif</span></div></div>
-        <div><a href="edit-user.php"><button class="btn btn-green">Edit</button></a> <button class="btn btn-red">Ban User</button></div>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-green">Previous</button>
-        <button class="btn btn-green">Next</button>
-      </div>
+      <?php include __DIR__ . "/../../components/admin/pagination.php"; ?>
     </div>
   </div>
 

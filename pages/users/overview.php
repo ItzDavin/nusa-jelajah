@@ -1,9 +1,16 @@
+<?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireAuth();
+require_once __DIR__ . "/../../repositories/destination-repository.php";
+require_once __DIR__ . "/../../config/view.php";
+$destination = findDestinationOrRedirect($_GET['id'] ?? 0);
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Putri Island Tropical</title>
+  <title><?= e($destination['nama_destinasi']) ?></title>
   <link rel="stylesheet" href="../../styles/users/overview.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -16,50 +23,37 @@
     include '../../components/user-header.php';
     ?>
  
-  <!-- Hero Banner -->
-  <section class="hero-banner">
-    <img src="../../images/overview/putri.png" alt="Putri Island Resort">
-  </section>
- 
-  <!-- Sub-Navigation Tabs -->
-  <div class="tabs-wrapper">
-    <div class="tabs-container">
-      <a href="overview.php" class="tab active">Overview</a>
-      <a href="galery.php" class="tab">Galeri</a>
-      <a href="location.php" class="tab">Lokasi</a>
-      <a href="package-destination.php" class="tab">Paket</a>
-      <a href="review.php" class="tab">Ulasan</a>
-      <a href="booking.php" class="tab">Booking</a>
-      <a href="plan.php" class="tab">Alat Rencana</a>
-    </div>
-  </div>
+  <?php $activeTab = 'overview'; include '../../components/user-destination-hero.php'; ?>
  
   <!-- Main Content -->
   <main class="main-content">
     <div class="left-column">
-      <a href="#" class="back-link">Back</a>
-      <h1 class="title">Putri Island Tropical</h1>
+      <a href="all.php" class="back-link">Back</a>
+      <h1 class="title"><?= e($destination['nama_destinasi']) ?></h1>
       <p class="description">
-        Putri Island Resort merupakan destinasi wisata bahari yang menawarkan keindahan alam laut, pantai yang memukau, serta suasana yang tenang dan menyegarkan. Pengunjung dapat menikmati pemandangan laut yang jernih, menjelajahi keindahan bawah laut, serta melakukan berbagai aktivitas menarik seperti snorkeling dan bersantai bersama keluarga atau teman. Dengan pesona alamnya yang menawan, Putri Island Resort menjadi pilihan yang tepat bagi wisatawan yang ingin menikmati liburan yang menyenangkan dan berkesan.
+        <?= nl2br(e($destination['deskripsi'] ?: 'Belum ada deskripsi untuk destinasi ini.')) ?>
       </p>
- 
+
       <div class="tags">
-        <span class="tag">PANTAI</span>
-        <span class="tag">DANAU</span>
-        <span class="tag">BUDAYA</span>
-        <span class="tag">ALAM</span>
+        <span class="tag"><?= e(strtoupper($destination['nama_kategori'])) ?></span>
+        <span class="tag"><?= e(strtoupper($destination['lokasi'])) ?></span>
+        <span class="tag">&#9733; <?= e($destination['rating']) ?></span>
+        <span class="tag"><?= formatRupiah($destination['harga']) ?></span>
       </div>
- 
-      <a href="booking.php"><button class="btn-booking">BOOKING NOW</button></a>
+
+      <a href="booking.php?id=<?= (int) $destination['id_destinasi'] ?>"><button class="btn-booking">BOOKING NOW</button></a>
     </div>
- 
+
     <div class="right-column">
-      <div class="image-card">
-        <img src="../../images/overview/gambar1.png" alt="Tenda Pantai">
-      </div>
-      <div class="image-card">
-        <img src="../../images/overview/gambar2.png" alt="Pemandangan Alam">
-      </div>
+      <?php $extraPhotos = array_slice(destinationImages($destination), 1, 2); ?>
+      <?php if (!$extraPhotos): ?>
+        <?php $extraPhotos = [destinationImage($destination, 0)]; ?>
+      <?php endif ?>
+      <?php foreach ($extraPhotos as $photo): ?>
+        <div class="image-card">
+          <img src="<?= e($photo) ?>" alt="<?= e($destination['nama_destinasi']) ?>" <?= photoOnError(0, 0, 0, destinationImage($destination, 0)) ?>>
+        </div>
+      <?php endforeach ?>
     </div>
   </main>
  

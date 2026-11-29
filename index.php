@@ -1,3 +1,9 @@
+<?php
+require_once __DIR__ . "/middleware/auth.php";
+
+$loggedIn = isLoggedIn();
+$isAdmin = hasRole(['admin']);
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,12 +16,16 @@
 
     <div class="header">
         <div class="header-left">
-            <a href="login.php"><button id="login">Login</button></a>
+            <?php if ($loggedIn): ?>
+                <a href="<?= $isAdmin ? 'pages/admins/dashboard.php' : 'pages/users/home.php' ?>"><button id="login"><?= $isAdmin ? 'Dashboard' : 'Beranda' ?></button></a>
+            <?php else: ?>
+                <a href="pages/users/login.php"><button id="login">Login</button></a>
+            <?php endif ?>
         </div>
 
         <div class="header-right">
             <ul>
-                <li><a href="home.php" class="active">Home</a></li>
+                <li><a href="index.php" class="active">Home</a></li>
                 <li><a href="pages/users/package.php">Tour Package</a></li>
                 <li><a href="pages/users/about.php">About Us</a></li>
                 <li><a href="pages/users/contact.php">Contact Us</a></li>
@@ -110,13 +120,13 @@
     <footer>
         <div class="footer-left">
             <div class="logo-footer">
-                <img src="../../images/footer/logo.jpg" alt="">
+                <img src="images/footer/logo.jpg" alt="">
             </div>
             <div class="social">
-                <img src="../../images/footer/youtube.png" alt="">
-                <img src="../../images/footer/twitter.png" alt="">
-                <img src="../../images/footer/tiktok.png" alt="">
-                <img src="../../images/footer/instagram.png" alt="">
+                <img src="images/footer/youtube.png" alt="">
+                <img src="images/footer/twitter.png" alt="">
+                <img src="images/footer/tiktok.png" alt="">
+                <img src="images/footer/instagram.png" alt="">
             </div>
             <div class="footer-left-text">
                 <p>2026 NusaJelajah. Semua hak dilindungi.</p>

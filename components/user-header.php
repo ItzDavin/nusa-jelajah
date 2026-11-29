@@ -1,5 +1,7 @@
 <?php
-$userName = $userName ?? 'User';
+require_once __DIR__ . '/../middleware/auth.php';
+$authUser = getAuthUser();
+$userName = $authUser['name'] ?? 'User';
 $activePage = $activePage ?? '';
 ?>
 <style>
@@ -70,13 +72,18 @@ $activePage = $activePage ?? '';
     <div class="user-wrapper">
         <div class="user" onclick="toggleDropdown(event)">
             <img src="../../images/home/user.png" alt="User">
-            <span><?= htmlspecialchars($userName) ?></span>
+            <span><?= $userName ?></span>
         </div>
         <div class="dropdown" id="userDropdown">
+            <?php if (($authUser['role'] ?? '') === 'admin'): ?>
+            <a href="../admins/dashboard.php">
+                <img src="../../images/home/user.png" alt=""> Panel Admin
+            </a>
+            <?php endif ?>
             <a href="profile.php">
                 <img src="../../images/home/user.png" alt=""> Profil
             </a>
-            <a href="login.php">
+            <a href="../../actions/auth/logout.php">
                 <img src="../../images/home/logout.png" alt=""> Logout
             </a>
             <a href="notification.php">

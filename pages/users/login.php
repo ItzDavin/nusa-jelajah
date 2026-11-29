@@ -1,3 +1,12 @@
+<?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireGuest();
+
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+$success = $_SESSION['success'] ?? null;
+unset($_SESSION['errors'], $_SESSION['old'], $_SESSION['success']);
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -24,14 +33,23 @@
 
             <h2>Login Back To Your<br>Account</h2>
 
-            <form>
-                <input type="email" placeholder="Email Address">
+            <?php if ($success): ?>
+                <div class="alert alert-success"><?= $success ?></div>
+            <?php endif ?>
+            <?php if (isset($errors['login'])): ?>
+                <div class="alert alert-error"><?= $errors['login'] ?></div>
+            <?php endif ?>
 
-                <input type="password" placeholder="Password">
+            <form action="../../actions/auth/login.php" method="POST">
+                <input type="email" name="email" placeholder="Email Address" value="<?= $old['email'] ?? '' ?>">
+                <?php if (isset($errors['email'])): ?><small class="error-text"><?= $errors['email'] ?></small><?php endif ?>
+
+                <input type="password" name="password" placeholder="Password">
+                <?php if (isset($errors['password'])): ?><small class="error-text"><?= $errors['password'] ?></small><?php endif ?>
 
                 <p>Forgot Password</p>
 
-                <a href="home.php"><button type="button">LOGIN</button></a>
+                <button type="submit" name="login">LOGIN</button>
 
                 <div class="or">
                     <span></span>

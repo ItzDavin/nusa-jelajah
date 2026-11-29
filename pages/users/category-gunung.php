@@ -1,4 +1,9 @@
 <?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireAuth();
+require_once __DIR__ . "/../../repositories/destination-repository.php";
+require_once __DIR__ . "/../../config/view.php";
+$destinations = getDestinationList('', 'Gunung');
 $userName = 'User';
 $activePage = 'kategori';
 ?>
@@ -30,7 +35,7 @@ $activePage = 'kategori';
                 <span class="search-icon">
                     🔍
                 </span>
-                <input type="text" placeholder="CARI DESTINASI">
+                <input type="text" name="q" placeholder="CARI DESTINASI" value="<?= e('') ?>" onkeydown="if (event.key === 'Enter') { window.location.href = 'all.php?q=' + encodeURIComponent(this.value.trim()); }">
             </div>
 
             <div class="category">
@@ -48,63 +53,7 @@ $activePage = 'kategori';
         <a href="home.php">Back</a>
     </div>
 
-    <div class="destination">
-        <div class="card">
-            <img src="../../images/mountains/bromo.png" alt="bromo">
-            <div class="card-info">
-                <h4>Gunung Bromo<span class="heart">&hearts;</span></h4>
-                <p>unrise terbaik di atas lautan pasir dan kawah yang ikonik. Dingin, ma...</p>
-                <small>&#9733; 4.6</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/mountains/krakatau.png" alt="krakatau">
-            <div class="card-info">
-                <h4>Gunung krakatau <span class="heart">&hearts;</span></h4>
-                <p>Gunung berapi legendaris yang lahir dari letusan dahsyat. Pemand...</p>
-                <small>&#9733; 4.7</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/mountains/rejani.png" alt="rejani">
-            <div class="card-info">
-                <h4>Gunung Renjani<span class="heart">&hearts;</span></h4>
-                <p>Danau Segara Anak yang cantik di puncak dan jalur pendakian yan...</p>
-                <small>&#9733; 4.8</small>
-            </div>
-        </div>
-    </div>
-
-    <div class="destination">
-        <div class="card">
-            <img src="../../images/mountains/jayawijaya.png" alt="jayawijaya">
-            <div class="card-info">
-                <h4>Gunung jayawijaya<span class="heart">&hearts;</span></h4>
-                <p>Puncak tertinggi di Indonesia dengan salju abadi di atasnya. Megah, lang...</p>
-                <small>&#9733; 4.6</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/mountains/semeru.png" alt="semeru">
-            <div class="card-info">
-                <h4>Gunung semeru<span class="heart">&hearts;</span></h4>
-                <p>unung tertinggi di Pulau Jawa dengan Puncak Mahameru yang legen...</p>
-                <small>&#9733; 4.7</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/mountains/kerinci.png" alt="kerinci">
-            <div class="card-info">
-                <h4>Gunung kerinci<span class="heart">&hearts;</span></h4>
-                <p>Gunung berapi tertinggi di Sumatra dengan kebun teh yang hij...</p>
-                <small>&#9733; 4.6</small>
-            </div>
-        </div>
-    </div>
+    <?php include '../../components/user-destination-cards.php'; ?>
 
     <?php include '../../components/user-footer.php'; ?>
 

@@ -1,0 +1,73 @@
+<?php
+require_once __DIR__ . "/../repositories/user-repository.php";
+
+function getRegisterRequest($request)
+{
+  return [
+    'name' => trim(htmlspecialchars($request['name'] ?? '')),
+    'email' => trim(htmlspecialchars($request['email'] ?? '')),
+    'password' => $request['password'] ?? '',
+    'password_confirmation' => $request['password_confirmation'] ?? '',
+    'agree' => isset($request['agree']) ? 1 : 0,
+  ];
+}
+
+function validateRegister($request)
+{
+  $errors = [];
+
+  if ($request['name'] === '') {
+    $errors['name'] = "Username wajib diisi";
+  } elseif (mb_strlen($request['name']) > 100) {
+    $errors['name'] = "Username maksimal 100 karakter";
+  }
+
+  if ($request['email'] === '') {
+    $errors['email'] = "Email wajib diisi";
+  } elseif (!filter_var($request['email'], FILTER_VALIDATE_EMAIL)) {
+    $errors['email'] = "Format email tidak valid";
+  } elseif (mb_strlen($request['email']) > 100) {
+    $errors['email'] = "Email maksimal 100 karakter";
+  } elseif (isEmailTaken($request['email'])) {
+    $errors['email'] = "Email sudah terdaftar";
+  }
+
+  if ($request['password'] === '') {
+    $errors['password'] = "Kata sandi wajib diisi";
+  } elseif (mb_strlen($request['password']) < 8) {
+    $errors['password'] = "Kata sandi minimal 8 karakter";
+  }
+
+  if ($request['password_confirmation'] !== $request['password']) {
+    $errors['password_confirmation'] = "Konfirmasi kata sandi tidak cocok";
+  }
+
+  if (!$request['agree']) {
+    $errors['agree'] = "Kamu harus menyetujui syarat dan ketentuan";
+  }
+
+  return $errors;
+}
+
+function getLoginRequest($request)
+{
+  return [
+    'email' => trim($request['email'] ?? ''),
+    'password' => $request['password'] ?? ''
+  ];
+}
+
+function validateLogin($request)
+{
+  $errors = [];
+
+  if ($request['email'] === '') {
+    $errors['email'] = "Email wajib diisi";
+  }
+
+  if ($request['password'] === '') {
+    $errors['password'] = "Kata sandi wajib diisi";
+  }
+
+  return $errors;
+}

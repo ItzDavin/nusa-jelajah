@@ -1,4 +1,9 @@
 <?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireAuth();
+require_once __DIR__ . "/../../repositories/destination-repository.php";
+require_once __DIR__ . "/../../config/view.php";
+$destinations = getDestinationList('', 'Budaya');
 $userName = 'User';
 $activePage = 'kategori';
 ?>
@@ -30,7 +35,7 @@ $activePage = 'kategori';
                 <span class="search-icon">
                     🔍
                 </span>
-                <input type="text" placeholder="CARI DESTINASI">
+                <input type="text" name="q" placeholder="CARI DESTINASI" value="<?= e('') ?>" onkeydown="if (event.key === 'Enter') { window.location.href = 'all.php?q=' + encodeURIComponent(this.value.trim()); }">
             </div>
 
             <div class="category">
@@ -48,55 +53,7 @@ $activePage = 'kategori';
         <a href="home.php">Back</a>
     </div>
 
-    <div class="destination">
-        <div class="card">
-            <img src="../../images/cultures/ratenggaro.png" alt="ratenggaro">
-            <div class="card-info">
-                <h4>Desa Adat Ratenggaro<span class="heart">&hearts;</span></h4>
-                <p>Desa adat dengan rumah panggung beratap tinggi dan peman...</p>
-                <small>&#9733; 4.6</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/cultures/gangga.png" alt="gangga">
-            <div class="card-info">
-                <h4>Istana Tirta Gangga<span class="heart">&hearts;</span></h4>
-                <p>Istana air peninggalan kerajaan dengan kolam, patung, dan taman yang can...</p>
-                <small>&#9733; 4.7</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/cultures/sentalu.png" alt="sentalu">
-            <div class="card-info">
-                <h4>Museum Ullen Sentalu<span class="heart">&hearts;</span></h4>
-                <p>Museum budaya Jawa yang menyimpan kisah dan koleksi kerajaan ya...</p>
-                <small>&#9733; 4.8</small>
-            </div>
-        </div>
-    </div>
-
-    <div class="destination">
-        <div class="card">
-            <img src="../../images/cultures/penglipuran.png" alt="penglipuran">
-            <div class="card-info">
-                <h4>Desa Penglipuran<span class="heart">&hearts;</span></h4>
-                <p>Desa terbersih di dunia dengan rumah adat yang rapi dan suasana ya...</p>
-                <small>&#9733; 4.6</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/cultures/indah.png" alt="indah">
-            <div class="card-info">
-                <h4>Taman Mini Indah<span class="heart">&hearts;</span></h4>
-                <p>Miniatur Indonesia dalam satu tempat, dari rumah adat sampai budaya ti...</p>
-                <small>&#9733; 4.7</small>
-            </div>
-        </div>
-
-    </div>
+    <?php include '../../components/user-destination-cards.php'; ?>
 
     <?php include '../../components/user-footer.php'; ?>
 

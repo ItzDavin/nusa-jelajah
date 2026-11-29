@@ -1,4 +1,11 @@
+<?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireGuest();
 
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+unset($_SESSION['errors'], $_SESSION['old']);
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -29,18 +36,29 @@
 
             <h2>Register your account</h2>
 
-            <input type="text" placeholder="Username">
+            <form action="../../actions/auth/register.php" method="POST">
 
-            <input type="email" placeholder="Email Address">
+                <input type="text" name="name" placeholder="Username" value="<?= $old['name'] ?? '' ?>">
+                <?php if (isset($errors['name'])): ?><small class="error-text"><?= $errors['name'] ?></small><?php endif ?>
 
-            <input type="password" placeholder="Password">
+                <input type="email" name="email" placeholder="Email Address" value="<?= $old['email'] ?? '' ?>">
+                <?php if (isset($errors['email'])): ?><small class="error-text"><?= $errors['email'] ?></small><?php endif ?>
 
-            <div class="agreement">
-                <input type="checkbox">
-                <span>I Agree All the Statements in Terms of service</span>
-            </div>
+                <input type="password" name="password" placeholder="Password (minimal 8 karakter)">
+                <?php if (isset($errors['password'])): ?><small class="error-text"><?= $errors['password'] ?></small><?php endif ?>
 
-            <button>SIGN UP</button>
+                <input type="password" name="password_confirmation" placeholder="Confirm Password">
+                <?php if (isset($errors['password_confirmation'])): ?><small class="error-text"><?= $errors['password_confirmation'] ?></small><?php endif ?>
+
+                <div class="agreement">
+                    <input type="checkbox" name="agree" value="1" <?= !empty($old['agree']) ? 'checked' : '' ?>>
+                    <span>I Agree All the Statements in Terms of service</span>
+                </div>
+                <?php if (isset($errors['agree'])): ?><small class="error-text"><?= $errors['agree'] ?></small><?php endif ?>
+
+                <button type="submit" name="register">SIGN UP</button>
+
+            </form>
 
             <div class="or">
                 <span></span>
@@ -49,9 +67,9 @@
             </div>
 
             <div class="social">
-                <button>f</button>
-                <button>G</button>
-                <button>X</button>
+                <button type="button">f</button>
+                <button type="button">G</button>
+                <button type="button">X</button>
             </div>
 
         </div>

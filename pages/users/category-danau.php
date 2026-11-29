@@ -1,4 +1,9 @@
 <?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireAuth();
+require_once __DIR__ . "/../../repositories/destination-repository.php";
+require_once __DIR__ . "/../../config/view.php";
+$destinations = getDestinationList('', 'Danau');
 $userName = 'User';
 $activePage = 'kategori';
 ?>
@@ -30,7 +35,7 @@ $activePage = 'kategori';
                 <span class="search-icon">
                     🔍
                 </span>
-                <input type="text" placeholder="CARI DESTINASI">
+                <input type="text" name="q" placeholder="CARI DESTINASI" value="<?= e('') ?>" onkeydown="if (event.key === 'Enter') { window.location.href = 'all.php?q=' + encodeURIComponent(this.value.trim()); }">
             </div>
 
             <div class="category">
@@ -48,45 +53,7 @@ $activePage = 'kategori';
         <a href="home.php">Back</a>
     </div>
 
-    <div class="destination">
-        <div class="card">
-            <img src="../../images/lakes/toba.png" alt="toba">
-            <div class="card-info">
-                <h4>Danau Toba<span class="heart">&hearts;</span></h4>
-                <p>Danau vulkanik terbesar di Asia Tenggara dengan Pulau Samo...</p>
-                <small>&#9733; 4.6</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/lakes/twin.png" alt="twin">
-            <div class="card-info">
-                <h4>The Twin Lake<span class="heart">&hearts;</span></h4>
-                <p>Dua danau kembar yang berdampingan dengan pemandangan hijau ya...</p>
-                <small>&#9733; 4.7</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/lakes/talang.png" alt="talang">
-            <div class="card-info">
-                <h4>Danau Talang<span class="heart">&hearts;</span></h4>
-                <p>Danau tersembunyi dengan air yang tenang dan suasana yang mas...</p>
-                <small>&#9733; 4.8</small>
-            </div>
-        </div>
-    </div>
-
-    <div class="destination">
-        <div class="card">
-            <img src="../../images/lakes/laguna.png" alt="laguna">
-            <div class="card-info">
-                <h4>Danau Laguna<span class="heart">&hearts;</span></h4>
-                <p>Danau cantik dikelilingi perbukitan hijau dengan sunset yang bikin melo...</p>
-                <small>&#9733; 4.6</small>
-            </div>
-        </div>
-    </div>
+    <?php include '../../components/user-destination-cards.php'; ?>
 
     <?php include '../../components/user-footer.php'; ?>
 

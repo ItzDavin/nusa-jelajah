@@ -162,3 +162,127 @@ body {
     object-fit: cover;
     border-radius: 8px;
 }
+
+/* ===== Tambahan untuk CRUD admin ===== */
+
+.sidebar-user {
+    font-size: 13px;
+    margin: -20px 0 20px;
+    opacity: 0.9;
+}
+
+a.btn {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 13.333px;
+}
+
+.btn-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.alert {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #d4f8e2;
+    color: #1a7a4a;
+}
+
+.alert-error {
+    background: #fde2e2;
+    color: #c0392b;
+}
+
+.error-text {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: -6px;
+}
+
+.empty-text {
+    color: #666;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.pagination {
+    align-items: center;
+}
+
+.page-info {
+    font-size: 13px;
+    color: #666;
+}
+
+.badge {
+    display: inline-block;
+    background: #e8f5ee;
+    color: #1a7a4a;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-left: 4px;
+}
+
+.form-box input[type="radio"],
+.form-box input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+.form-box .check-label {
+    font-weight: normal;
+}
+
+.form-box input:disabled {
+    background: #f1f1f1;
+}
+
+.form-hint {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Halaman login & 403 */
+body.center-page {
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-box {
+    width: 380px;
+    max-width: 92%;
+}
+
+.login-box h2 {
+    margin-bottom: 5px;
+}
+
+.login-box .form-hint {
+    margin-bottom: 15px;
+}
+
+.login-box .btn {
+    width: 100%;
+    padding: 11px;
+}

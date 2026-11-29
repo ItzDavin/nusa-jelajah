@@ -1,9 +1,16 @@
+<?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireAuth();
+require_once __DIR__ . "/../../repositories/destination-repository.php";
+require_once __DIR__ . "/../../config/view.php";
+$destination = findDestinationOrRedirect($_GET['id'] ?? 0);
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Booking Paket Wisata</title>
+  <title>Booking <?= e($destination['nama_destinasi']) ?></title>
   <link rel="stylesheet" href="../../styles/users/booking.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -16,27 +23,14 @@
     include '../../components/user-header.php';
   ?>
 
-  <!-- Hero Banner -->
-  <section class="hero-banner">
-    <img src="../../images/overview/putri.png" alt="Putri Island Resort">
-  </section>
-
-  <!-- Sub-Navigation Tabs -->
-  <div class="tabs-wrapper">
-    <div class="tabs-container">
-      <a href="overview.php" class="tab">Overview</a>
-      <a href="galery.php" class="tab">Galeri</a>
-      <a href="location.php" class="tab">Lokasi</a>
-      <a href="package-destination.php" class="tab">Paket</a>
-      <a href="review.php" class="tab">Ulasan</a>
-      <a href="booking.php" class="tab active">Booking</a>
-      <a href="plan.php" class="tab">Alat Rencana</a>
-    </div>
-  </div>
+  <?php $activeTab = 'booking'; include '../../components/user-destination-hero.php'; ?>
 
   <!-- Booking Content -->
   <main class="booking-container">
-    <h2 class="section-title">Booking Paket Wisata</h2>
+    <h2 class="section-title">Booking <?= e($destination['nama_destinasi']) ?></h2>
+    <p style="margin-bottom: 20px; color: #718096; font-size: 14px;">
+      Harga <?= formatRupiah($destination['harga']) ?> per orang per hari
+    </p>
 
     <form class="booking-form" id="bookingForm">
       
@@ -115,7 +109,8 @@
 
   <script>
     // 1. HARGA DASAR
-    const HARGA = 500000;
+    const HARGA = <?= json_encode((float) $destination['harga']) ?>;
+    const DESTINATION_ID = <?= (int) $destination['id_destinasi'] ?>;
 
     // 2. DATA AWAL
     let days = 0;
@@ -203,11 +198,34 @@
         progressFill.style.width = '100%';
       }, 50);
 
-      // Setelah 1.5 detik, ganti ke popup Sukses
-      setTimeout(function() {
+      // Simpan booking ke database
+      const data = new FormData();
+      data.append('id_destinasi', DESTINATION_ID);
+      data.append('tgl_berangkat', bookingDate.value);
+      data.append('jumlah_hari', days);
+      data.append('jumlah_orang', persons);
+
+      const minimumWait = new Promise(function(resolve) {
+        setTimeout(resolve, 1500);
+      });
+
+      Promise.all([
+        fetch('../../actions/booking/store.php', { method: 'POST', body: data })
+          .then(function(response) { return response.json(); }),
+        minimumWait
+      ]).then(function(results) {
         popupCalculating.classList.remove('show');
+
+        if (!results[0].ok) {
+          alert(results[0].message || 'Booking gagal, coba lagi.');
+          return;
+        }
+
         popupSuccess.classList.add('show');
-      }, 1500);
+      }).catch(function() {
+        popupCalculating.classList.remove('show');
+        alert('Booking gagal, coba lagi.');
+      });
     };
 
     // 9. KETIKA TOMBOL OK DI POPUP DIKLIK

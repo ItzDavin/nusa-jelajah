@@ -1,9 +1,17 @@
+<?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireAuth();
+require_once __DIR__ . "/../../repositories/destination-repository.php";
+require_once __DIR__ . "/../../config/view.php";
+$destination = findDestinationOrRedirect($_GET['id'] ?? 0);
+$destinationName = html_entity_decode($destination['nama_destinasi']);
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alat Rencana - Booking Paket Wisata</title>
+  <title>Alat Rencana - <?= e($destination['nama_destinasi']) ?></title>
   <link rel="stylesheet" href="../../styles/users/plan.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -16,23 +24,7 @@
     include '../../components/user-header.php';
   ?>
 
-  <!-- Hero Banner -->
-  <section class="hero-banner">
-    <img src="../../images/overview/putri.png" alt="Putri Island Resort">
-  </section>
-
-  <!-- Sub-Navigation Tabs -->
-  <div class="tabs-wrapper">
-    <div class="tabs-container">
-      <a href="overview.php" class="tab">Overview</a>
-      <a href="galery.php" class="tab">Galeri</a>
-      <a href="location.php" class="tab">Lokasi</a>
-      <a href="package-destination.php" class="tab">Paket</a>
-      <a href="review.php" class="tab">Ulasan</a>
-      <a href="booking.php" class="tab">Booking</a>
-      <a href="plan.php" class="tab active">Alat Rencana</a>
-    </div>
-  </div>
+  <?php $activeTab = 'plan'; include '../../components/user-destination-hero.php'; ?>
 
   <!-- Main Content -->
   <main class="planner-container">
@@ -54,7 +46,7 @@
 
         <div class="form-group flex-fill">
           <label class="form-label">Tujuan / Lokasi</label>
-          <input type="text" class="text-input" id="itinTujuan" placeholder="Masukan Lokasi Tujuan Mu">
+          <input type="text" class="text-input" id="itinTujuan" placeholder="Masukan Lokasi Tujuan Mu" value="<?= e($destinationName) ?>">
         </div>
 
         <div class="form-group flex-fill">
@@ -102,7 +94,7 @@
 
         <div class="form-group flex-fill">
           <label class="form-label">Tujuan / Lokasi</label>
-          <input type="text" class="text-input" id="budgetTujuan" placeholder="Masukan Lokasi Tujuan Mu">
+          <input type="text" class="text-input" id="budgetTujuan" placeholder="Masukan Lokasi Tujuan Mu" value="<?= e($destinationName) ?>">
         </div>
 
         <div class="form-group flex-fill">
@@ -153,7 +145,7 @@
 
   <script>
     // 1. HARGA DASAR - sama kayak di booking
-    const HARGA = 500000;
+    const HARGA = <?= json_encode((float) $destination['harga']) ?>;
 
     // 2. DATA AWAL
     let itinDays = 0;

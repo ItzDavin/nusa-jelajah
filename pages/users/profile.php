@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireAuth();
+$authUser = getAuthUser();
+?>
 <!DOCTYPE html>
 <html lang="id">
  
@@ -23,14 +28,14 @@
  
                 <div class="user-details">
                     <div class="name-row">
-                        <h2>USER</h2>
+                        <h2><?= $authUser['name'] ?></h2>
                         <img src="../../images/profile/verif.png" alt="Verified" class="verified-icon">
                     </div>
  
                     <div class="meta-row">
                         <span>
                             <img src="../../images/profile/email.png" alt="Email">
-                            @Usergmail.com
+                            <?= $authUser['email'] ?>
                         </span>
  
                         <span>

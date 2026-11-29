@@ -1,4 +1,9 @@
 <?php
+require_once __DIR__ . "/../../middleware/auth.php";
+requireAuth();
+require_once __DIR__ . "/../../repositories/destination-repository.php";
+require_once __DIR__ . "/../../config/view.php";
+$destinations = getDestinationList('', 'Pantai');
 $userName = 'User';
 $activePage = 'kategori';
 ?>
@@ -30,7 +35,7 @@ $activePage = 'kategori';
                 <span class="search-icon">
                     🔍
                 </span>
-                <input type="text" placeholder="CARI DESTINASI">
+                <input type="text" name="q" placeholder="CARI DESTINASI" value="<?= e('') ?>" onkeydown="if (event.key === 'Enter') { window.location.href = 'all.php?q=' + encodeURIComponent(this.value.trim()); }">
             </div>
 
             <div class="category">
@@ -48,63 +53,7 @@ $activePage = 'kategori';
         <a href="home.php">Back</a>
     </div>
 
-    <div class="destination">
-        <div class="card">
-            <img src="../../images/beaches/komodo.png" alt="Komodo">
-            <div class="card-info">
-                <h4>Komodo National Park<span class="heart">&hearts;</span></h4>
-                <p>Rumahnya komodo, pantai pink yang langka, dan laut sebe...</p>
-                <small>&#9733; 4.6</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/beaches/belitung.png" alt="Belitung">
-            <div class="card-info">
-                <h4>Pulau Belitung <span class="heart">&hearts;</span></h4>
-                <p>Pantai dengan batu granit raksasa dan air laut yang jernih banget. Este...</p>
-                <small>&#9733; 4.7</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/beaches/bunaken.png" alt="Bunaken">
-            <div class="card-info">
-                <h4>Bunaken <span class="heart">&hearts;</span></h4>
-                <p>Surga diving dengan terumbu karang dan ikan-ikan warna-warni. Se...</p>
-                <small>&#9733; 4.8</small>
-            </div>
-        </div>
-    </div>
-
-    <div class="destination">
-        <div class="card">
-            <img src="../../images/beaches/batu-panjang.png" alt="Batu Panjang">
-            <div class="card-info">
-                <h4>Pantai batu panjang<span class="heart">&hearts;</span></h4>
-                <p>Pantai panjang dengan pasir lembut dan ombak yang tenang. Tempat ter...</p>
-                <small>&#9733; 4.6</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/beaches/pink.png" alt="Pink">
-            <div class="card-info">
-                <h4>Pink Beach<span class="heart">&hearts;</span></h4>
-                <p>Pasir pink yang langka di dunia, laut turquoise, dan peman...</p>
-                <small>&#9733; 4.7</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="../../images/beaches/nihiwatu.png" alt="Nihiwatu">
-            <div class="card-info">
-                <h4>Pantai Nihiwatu<span class="heart">&hearts;</span></h4>
-                <p>Pantai private dengan ombak kelas dunia dan pemandangan savana ya...</p>
-                <small>&#9733; 4.6</small>
-            </div>
-        </div>
-    </div>
+    <?php include '../../components/user-destination-cards.php'; ?>
 
     <?php include '../../components/user-footer.php'; ?>
 
